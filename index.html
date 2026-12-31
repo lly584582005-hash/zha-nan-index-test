@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>渣男指数测试｜21道题，测测你的恋爱危险人格</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0708;--card:#171012;--card2:#1f1518;--red:#8e1620;--red2:#c1272d;--gold:#c9a45c;--gold2:#e8cf8f;--text:#f3e9e2;--muted:#b8a49b;--line:#3a272c}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a0d12 0%,var(--bg) 55%);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px calc(36px + env(safe-area-inset-bottom))}
+.kicker{letter-spacing:.35em;color:var(--gold);font-size:11px;text-align:center}
+h1{font-size:40px;margin:10px 0 6px;text-align:center;font-weight:800;letter-spacing:.04em}
+h1 .r{color:var(--red2)}
+.sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 8px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px 0}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.mode{display:block;width:100%;text-align:left;background:linear-gradient(135deg,#241318,#160d10);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:20px;margin:12px 0;cursor:pointer;font-size:16px}
+.mode b{font-size:20px;display:block;margin-bottom:6px}
+.mode span{color:var(--muted);font-size:14px;line-height:1.6}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.7;text-align:center;margin-top:18px}
+.progress{height:6px;background:#2a1a1e;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.qtext{font-size:21px;line-height:1.65;font-weight:600;margin:22px 0}
+.opt{display:block;width:100%;padding:15px 16px;margin:10px 0;border-radius:14px;border:1px solid var(--line);background:#1c1216;color:var(--text);font-size:16px;text-align:left;cursor:pointer}
+.opt.sel{border-color:var(--gold);background:linear-gradient(135deg,#3a1420,#241318);color:var(--gold2)}
+.opt.unknown{color:var(--muted);border-style:dashed}
+.nav{display:flex;gap:12px;margin-top:20px}
+.btn{flex:1;padding:15px;border-radius:14px;border:1px solid var(--line);background:#1c1216;color:var(--text);font-size:16px;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--red2),var(--red));border-color:#5c1016;color:#fff;font-weight:700}
+.btn.gold{background:linear-gradient(135deg,#e8cf8f,#c9a45c);color:#241a08;font-weight:700;border:none}
+.btn:disabled{opacity:.4}
+.bigscore{font-size:76px;font-weight:900;text-align:center;line-height:1;color:var(--gold2)}
+.bigscore small{font-size:20px;color:var(--muted)}
+.level{text-align:center;font-size:22px;font-weight:800;margin:8px 0}
+.center{text-align:center}
+.muted{color:var(--muted);line-height:1.7;font-size:14px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{flex:1;padding:11px 4px;border-radius:99px;border:1px solid var(--line);background:#1c1216;color:var(--muted);font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red2)}
+.dimrow{margin:14px 0}
+.dimrow .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar{height:8px;background:#2a1a1e;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold))}
+h2{font-size:20px;margin:4px 0 10px}
+h3{font-size:16px;color:var(--gold2);margin:18px 0 8px}
+ul{margin:8px 0;padding-left:20px;line-height:1.8;font-size:15px}
+p{line-height:1.8;font-size:15px}
+.roast{font-size:17px;line-height:1.8;text-align:center;color:var(--gold2);padding:6px 4px}
+.review-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.review-item span:first-child{color:var(--muted);flex:1;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#2a1a1e;border:1px solid var(--gold);color:var(--gold2);padding:11px 20px;border-radius:99px;font-size:14px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DIMENSIONS=[
+{id:"huaxin",name:"花心指数",persona:"海王型 · 鱼塘管理员",icon:"♞",intro:"心不大，鱼塘不小；谁都聊两句，谁都不负责。",traits:["暧昧对象不止一个，聊天记录比工资条还长","享受被喜欢的感觉，却不给任何人明确身份","一个凉了，立刻物色下一个续上热度"],roast:"你的心不是花，是开放式共享单车——谁扫都能骑，还不用还。",advice:"先关掉鱼塘再谈恋爱：同一时间只对一个人认真，划清界限比装深情高级。",low:"感情专一，不拿异性关注当充电宝。"},
+{id:"qipian",name:"欺骗指数",persona:"话术型 · 语言艺术家",icon:"♟",intro:"嘴上全是真诚，细节全是加工。",traits:["重要事实先藏起来，美其名曰怕你多想","被抓包先解释转移，承认永远排最后","对不同的人，展示不同版本的人生"],roast:"你不是不会说真话，你是把真话当限量款，轻易不发售。",advice:"把隐瞒换成坦白：难开口的事越早说，代价越小。",low:"坦诚直接，不靠话术维持关系。"},
+{id:"caokong",name:"操控指数",persona:"情绪导演",icon:"♜",intro:"不吵不闹，靠冷淡和愧疚感遥控全场。",traits:["不高兴就冷处理，等对方主动来哄","吵架专翻对方的错，逼出愧疚感","有话故意不说，让对方猜到崩溃"],roast:"你谈的不是恋爱，是大型真人秀，剧本还只有你一个人看过。",advice:"有需求直说：冷暴力赢来的低头，攒的全是怨气。",low:"沟通直接，不拿情绪当武器。"},
+{id:"liji",name:"利己指数",persona:"爱情VIP",icon:"♛",intro:"享受被爱是权利，付出是可选项目。",traits:["需要帮忙时秒回，对方需要时装忙","利益冲突先算自己，感情往后排","把对方的付出当理所当然，很少回馈"],roast:"你把恋爱过成了会员制：自己是VIP，对方是客服。",advice:"记账式恋爱走不远：主动回馈一次，比说十句谢谢管用。",low:"懂得回馈，不把付出当理所当然。"},
+{id:"taoze",name:"逃责指数",persona:"人间蒸发术士",icon:"♝",intro:"亲密可以，责任免谈；出事就忙、累、压力大。",traits:["一有问题就躲，沟通永远改天","享受陪伴却不愿明确关系","犯错先找理由，工作忙是万能挡箭牌"],roast:"你的责任感和信号一样，进了隧道就没了。",advice:"先把关系说清楚再享受亲密：逃避解决不了问题，只会攒利息。",low:"敢担当，出了问题先解决不先躲。"},
+{id:"aimei",name:"暧昧指数",persona:"关系模糊大师",icon:"♞",intro:"不确定关系，却要恋爱级的陪伴和占有欲。",traits:["明知对方有好感，还给误解式回应","不给名分，却希望对方随叫随到","和异性亲密互动，还怪伴侣想太多"],roast:"你最擅长的不是恋爱，是把关系调成飞行模式——谁都联系不上真相。",advice:"要么确定关系，要么放人走：模糊是最贵的那种自私。",low:"边界清晰，不吊着任何人。"},
+{id:"weishenqing",name:"伪深情指数",persona:"承诺批发商",icon:"♟",intro:"追求时轰轰烈烈，稳定后查无此人。",traits:["追到手就降温，关心按月递减","承诺说得浪漫，行动永远缺席","吵架靠礼物和甜言蜜语糊弄过去"],roast:"你的深情是限时体验卡，过期自动续费的是对方的眼泪。",advice:"少批发承诺，多兑现小事：稳定期的投入才是真深情。",low:"言行一致，稳定期也不降温。"}
+];
+const QUESTIONS=[
+[0,"明明已经有暧昧对象，还会主动认识新的异性，并保持一定程度的亲密互动。","明明已经有暧昧对象，TA还会主动认识新的异性，并保持一定程度的亲密互动。"],
+[0,"享受被多个异性喜欢的感觉，即使没有发展关系的打算，也不急着划清界限。","TA享受被多个异性喜欢的感觉，即使没有发展关系的打算，也不急着划清界限。"],
+[0,"当一个异性对自己失去兴趣时，会主动寻找新的关注对象。","当一个异性对TA失去兴趣时，TA会主动寻找新的关注对象。"],
+[1,"为了避免争吵，会隐瞒可能影响双方关系的重要事实。","为了避免争吵，TA会隐瞒可能影响双方关系的重要事实。"],
+[1,"被发现说谎后，第一反应不是承认，而是解释、转移话题。","被发现说谎后，TA的第一反应不是承认，而是解释、转移话题。"],
+[1,"面对不同异性，会刻意展示不同的身份、经历或感情状态。","面对不同异性，TA会刻意展示不同的身份、经历或感情状态。"],
+[2,"对方没有按照自己的想法做事，就故意冷淡或不回复消息。","你没有按照TA的想法做事，TA就故意冷淡或不回复消息。"],
+[2,"发生矛盾时，会反复强调对方的错误，让对方产生强烈愧疚感。","发生矛盾时，TA会反复强调你的错误，让你产生强烈愧疚感。"],
+[2,"明明有话想说，却故意不说，等着对方主动猜测和哄自己。","TA明明有话想说，却故意不说，等着你主动猜测和哄TA。"],
+[3,"需要对方帮助时非常积极，但对方需要帮助时经常推脱。","TA需要你帮助时非常积极，但你需要帮助时TA经常推脱。"],
+[3,"发生利益冲突时，习惯优先考虑自己的得失。","发生利益冲突时，TA习惯优先考虑自己的得失。"],
+[3,"认为对方的付出是理所当然，却很少主动表达感谢或回馈。","TA认为你的付出是理所当然，却很少主动表达感谢或回馈。"],
+[4,"关系出现问题时，第一反应是躲避沟通，而不是解决问题。","关系出现问题时，TA的第一反应是躲避沟通，而不是解决问题。"],
+[4,"享受恋爱带来的亲密和陪伴，却不愿意明确双方的关系和责任。","TA享受恋爱带来的亲密和陪伴，却不愿意明确双方的关系和责任。"],
+[4,"自己犯错时，习惯用工作忙、压力大、心情不好等理由解释。","TA自己犯错时，习惯用工作忙、压力大、心情不好等理由解释。"],
+[5,"明知道别人对自己有好感，仍然主动给予容易被误解的亲密回应。","TA明知道别人对TA有好感，仍然主动给予容易被误解的亲密回应。"],
+[5,"不愿意确定关系，却希望对方持续提供恋爱般的陪伴。","TA不愿意确定关系，却希望你持续提供恋爱般的陪伴。"],
+[5,"与其他异性保持容易引发伴侣不安的亲密互动，却认为对方想太多。","TA与其他异性保持容易引发你不安的亲密互动，却认为你想太多。"],
+[6,"追求阶段非常主动，关系稳定后却明显减少关心和投入。","TA追求阶段非常主动，关系稳定后却明显减少关心和投入。"],
+[6,"经常说一些浪漫承诺，但真正需要行动时却做不到。","TA经常说一些浪漫承诺，但真正需要行动时却做不到。"],
+[6,"发生矛盾时，喜欢用礼物、甜言蜜语或短暂示好代替解决问题。","发生矛盾时，TA喜欢用礼物、甜言蜜语或短暂示好代替解决问题。"]
+].map(function(a){return{dim:a[0],self:a[1],partner:a[2]};});
+const OPTIONS=[{label:"从不",value:1},{label:"很少",value:2},{label:"偶尔",value:3},{label:"经常",value:4},{label:"几乎总是",value:5},{label:"不了解 / 无法判断",value:0}];
+function getLevel(t){
+ if(t===null||t===undefined)return null;
+ if(t<=20)return"恋爱模范生";
+ if(t<=40)return"偶尔欠收拾";
+ if(t<=60)return"恋爱危险分子";
+ if(t<=80)return"高危关系玩家";
+ return"恋爱修罗场制造机";
+}
+function computeScores(answers){
+ const dims=DIMENSIONS.map(function(d,i){
+   let n=0,S=0;
+   QUESTIONS.forEach(function(q,qi){if(q.dim===i){const v=answers[qi];if(v>=1&&v<=5){n++;S+=v;}}});
+   const score=n>=2?Math.round((S-n)/(4*n)*100):null;
+   return{id:d.id,name:d.name,n:n,S:S,score:score};
+ });
+ const valid=dims.filter(function(d){return d.score!==null;});
+ const total=valid.length>=5?Math.round(valid.reduce(function(a,d){return a+d.score;},0)/valid.length):null;
+ const sorted=valid.slice().sort(function(a,b){return b.score-a.score;});
+ let dominant=[],hidden=null;
+ if(sorted.length){
+   const top=sorted[0].score;
+   dominant=sorted.filter(function(d){return d.score===top;});
+   const rest=sorted.filter(function(d){return d.score<top;});
+   hidden=rest.length?rest[0]:null;
+ }
+ return{dims:dims,validCount:valid.length,total:total,level:getLevel(total),dominant:dominant,hidden:hidden,sorted:sorted};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={DIMENSIONS:DIMENSIONS,QUESTIONS:QUESTIONS,OPTIONS:OPTIONS,getLevel:getLevel,computeScores:computeScores};}
+
+if(typeof document!=="undefined"){
+const app=document.getElementById("app");
+const KEY="zhanan-index-v2";
+let state={mode:null,answers:new Array(21).fill(null),idx:0,page:"home",tab:0};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.mode){state=Object.assign(state,saved);if(state.page==="report")state.page="quiz";}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none";},2200);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function dimOf(id){return DIMENSIONS.filter(function(d){return d.id===id;})[0];}
+function renderHome(){
+ const has=state.mode&&state.answers.some(function(a){return a!==null;});
+ app.innerHTML=
+ '<div class="kicker">LOVE RISK REPORT</div><h1>渣男<span class="r">指数</span>测试</h1>'+
+ '<p class="sub">21道题，测测你的恋爱危险人格。</p><div class="rule"></div>'+
+ '<button class="mode" id="m-self"><b>♞ 测测自己</b><span>评价自己的恋爱行为。诚实点，雷达图不会替你撒谎。</span></button>'+
+ '<button class="mode" id="m-partner"><b>♟ 测测伴侣</b><span>根据实际观察评价伴侣行为。不了解的可以选「无法判断」，不会乱扣分。</span></button>'+
+ (has?'<button class="btn gold" id="resume" style="width:100%">继续上次测试（已答 '+state.answers.filter(function(a){return a!==null;}).length+'/21）</button>':'')+
+ '<div class="card"><h2>七个维度</h2><p class="muted">花心 · 欺骗 · 操控 · 利己 · 逃责 · 暧昧 · 伪深情<br>答完生成专属报告、七维雷达图和毒舌点评，适合截图分享。</p></div>'+
+ '<button class="btn" id="clear" style="width:100%">清除测试数据</button>'+
+ '<p class="disclaimer">本产品属于娱乐性行为倾向测试，不是心理诊断，不具备科学人格诊断效力。结果仅供娱乐，请勿当真，更勿拿去吵架当证据。</p>';
+ document.getElementById("m-self").onclick=function(){start("self");};
+ document.getElementById("m-partner").onclick=function(){start("partner");};
+ const r=document.getElementById("resume");if(r)r.onclick=function(){state.page="quiz";render();};
+ document.getElementById("clear").onclick=function(){localStorage.removeItem(KEY);state={mode:null,answers:new Array(21).fill(null),idx:0,page:"home",tab:0};render();toast("已清除");};
+}
+function start(mode){state.mode=mode;state.answers=new Array(21).fill(null);state.idx=0;state.page="quiz";save();render();}
+function renderQuiz(){
+ const i=state.idx,q=QUESTIONS[i];
+ const answered=state.answers.filter(function(a){return a!==null;}).length;
+ const text=state.mode==="partner"?q.partner:q.self;
+ let opts=OPTIONS.map(function(o){
+   const sel=state.answers[i]===o.value?" sel":"";
+   const un=o.value===0?" unknown":"";
+   return '<button class="opt'+sel+un+'" data-v="'+o.value+'">'+o.label+'</button>';
+ }).join("");
+ app.innerHTML=
+ '<div class="qmeta"><span>'+(state.mode==="partner"?"测测伴侣 · 观察者评价":"测测自己")+'</span><span>第 '+(i+1)+' / 21 题</span></div>'+
+ '<div class="progress"><i style="width:'+((i+1)/21*100)+'%"></i></div>'+
+ '<div class="qmeta"><span>'+DIMENSIONS[q.dim].name+'</span><span>已答 '+answered+'/21</span></div>'+
+ '<div class="qtext">'+esc(text)+'</div>'+opts+
+ '<div class="nav"><button class="btn" id="prev" '+(i===0?"disabled":"")+'>上一题</button>'+
+ (i<20?'<button class="btn primary" id="next">下一题</button>':'<button class="btn primary" id="finish">提交前检查</button>')+'</div>'+
+ '<p class="disclaimer">娱乐性行为倾向测试，不是心理诊断。</p>';
+ Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){
+   b.onclick=function(){state.answers[i]=parseInt(b.dataset.v,10);save();if(i<20){state.idx=i+1;save();}render();};
+ });
+ document.getElementById("prev").onclick=function(){if(state.idx>0){state.idx--;save();render();}};
+ const nx=document.getElementById("next");if(nx)nx.onclick=function(){state.idx++;save();render();};
+ const f=document.getElementById("finish");if(f)f.onclick=function(){state.page="review";save();render();};
+}
+function optLabel(v){if(v===null)return"未答";const o=OPTIONS.filter(function(x){return x.value===v;})[0];return o?o.label:"未答";}
+function renderReview(){
+ const un=state.answers.filter(function(a){return a===null;}).length;
+ let rows=QUESTIONS.map(function(q,i){
+   const text=state.mode==="partner"?q.partner:q.self;
+   return '<div class="review-item" data-i="'+i+'"><span>'+(i+1)+'. '+esc(text)+'</span><b>'+optLabel(state.answers[i])+'</b></div>';
+ }).join("");
+ app.innerHTML='<h2 class="center">提交前检查</h2><p class="muted center">'+(un?("还有 "+un+" 题未答，未答题不计分；点任意一题可回去修改。"):"21题已全部作答，点任意一题可修改。")+'</p>'+
+ '<div class="card">'+rows+'</div>'+
+ '<div class="nav"><button class="btn" id="back">返回答题</button><button class="btn primary" id="submit">生成报告</button></div>';
+ Array.prototype.forEach.call(app.querySelectorAll(".review-item"),function(el){
+   el.onclick=function(){state.idx=parseInt(el.dataset.i,10);state.page="quiz";save();render();};
+ });
+ document.getElementById("back").onclick=function(){state.page="quiz";save();render();};
+ document.getElementById("submit").onclick=function(){state.page="report";state.tab=0;save();render();};
+}
+function radarSVG(result){
+ const cx=200,cy=190,R=130;
+ function pt(i,r){const a=-Math.PI/2+i*2*Math.PI/7;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+ let grid="";
+ [0.25,0.5,0.75,1].forEach(function(f){
+   grid+='<polygon points="'+DIMENSIONS.map(function(_,i){return pt(i,R*f).join(",");}).join(" ")+'" fill="none" stroke="#3a272c" stroke-width="1"/>';
+ });
+ let axes="",labels="";
+ DIMENSIONS.forEach(function(d,i){
+   const p=pt(i,R);axes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#3a272c"/>';
+   const lp=pt(i,R+26);
+   const sc=result.dims[i].score;
+   labels+='<text x="'+lp[0]+'" y="'+lp[1]+'" fill="#e8cf8f" font-size="14" text-anchor="middle">'+d.name.replace("指数","")+(sc===null?" ?":" "+sc)+'</text>';
+ });
+ const poly=result.dims.map(function(d,i){return pt(i,R*(d.score===null?0:d.score/100)).join(",");}).join(" ");
+ return '<svg viewBox="0 0 400 380">'+grid+axes+'<polygon points="'+poly+'" fill="rgba(193,39,45,.45)" stroke="#c9a45c" stroke-width="2"/>'+labels+'</svg>';
+}
+function personaBlock(d,score){
+ return '<h3>'+d.icon+' '+d.persona+'（'+d.name+' '+score+'分）</h3><p>'+d.intro+'</p><ul>'+
+ d.traits.map(function(t){return "<li>"+t+"</li>";}).join("")+'</ul><p>毒舌点评：'+d.roast+'</p><p>改进建议：'+d.advice+'</p>';
+}
+function renderReport(){
+ const r=computeScores(state.answers);
+ const partner=state.mode==="partner";
+ const who=partner?"观察者评价 · 主观观察结果":"自我评价结果";
+ const dom=r.dominant.map(function(d){return dimOf(d.id);});
+ const domNames=r.dominant.map(function(d){return dimOf(d.id).persona;}).join(" × ");
+ let head;
+ if(r.total===null){
+   head='<div class="card center"><h2>资料不足</h2><p class="muted">有效维度只有 '+r.validCount+' 个（需至少5个），暂不生成综合等级。请补充答案后再看报告。</p></div>';
+ }else{
+   head='<div class="card"><p class="center muted" style="margin:0">渣男指数 · '+who+'</p>'+
+   '<div class="bigscore">'+r.total+'<small> / 100</small></div><div class="level">'+r.level+'</div>'+
+   '<p class="center muted">主导人格：<b style="color:var(--gold2)">'+domNames+'</b>'+(r.dominant.length>1?"（复合人格）":"")+
+   (r.hidden?'<br>隐藏人格：'+dimOf(r.hidden.id).persona+'（'+r.hidden.name+' '+r.hidden.score+'分）':"")+'</p>'+
+   radarSVG(r)+
+   '<p class="roast">“'+(dom.length?dom[0].roast:"")+'”</p></div>';
+ }
+ let dimRows=r.dims.map(function(d){
+   return '<div class="dimrow"><div class="lab"><span>'+d.name+'</span><b>'+(d.score===null?"资料不足":d.score+"分")+'</b></div>'+
+   '<div class="bar"><i style="width:'+(d.score===null?0:d.score)+'%"></i></div></div>';
+ }).join("");
+ const high=r.sorted.filter(function(d){return d.score>=60;});
+ const low=r.sorted.filter(function(d){return d.score<=30;});
+ let page2='<div class="card"><h2>深度行为分析</h2>'+dimRows+
+ (partner?'<p class="muted">以下为观察者根据主观观察得出的评价，不代表伴侣行为已被证实。</p>':"")+
+ r.dominant.map(function(d){return personaBlock(dimOf(d.id),d.score);}).join("")+
+ (r.dominant.length>1?'<h3>复合人格说明</h3><p>最高分并列：'+r.dominant.map(function(d){return d.name+" "+d.score+"分";}).join("、")+'。两种倾向同时拉满，属于复合型危险人格，吵架时能无缝切换技能。</p>':"")+
+ (r.hidden?'<h3>隐藏人格</h3><p>'+dimOf(r.hidden.id).persona+'（'+r.hidden.name+' '+r.hidden.score+'分）：'+dimOf(r.hidden.id).intro+'</p>':"")+
+ '<h3>高分维度重点解读</h3>'+(high.length?high.map(function(d){return "<p><b>"+d.name+" "+d.score+"分</b>："+dimOf(d.id).intro+" "+dimOf(d.id).roast+"</p>";}).join(""):"<p>没有维度达到60分，危险信号不明显。</p>")+
+ '<h3>低分维度优势分析</h3>'+(low.length?low.map(function(d){return "<p><b>"+d.name+" "+d.score+"分</b>："+dimOf(d.id).low+"</p>";}).join(""):"<p>没有维度低到30分以下，说明短板比较均匀——均匀地欠收拾。</p>")+
+ '</div>';
+ const top3=r.sorted.slice(0,3);
+ let page3='<div class="card"><h2>关系建议</h2>'+
+ '<h3>可能出现的关系问题</h3><ul>'+top3.map(function(d){return "<li>"+d.name+"偏高（"+d.score+"分）："+dimOf(d.id).traits[0]+"，容易让对方失去安全感。</li>";}).join("")+'</ul>'+
+ '<h3>需要改善的行为</h3><ul>'+top3.map(function(d){return "<li>"+dimOf(d.id).traits[1]+"</li>";}).join("")+'</ul>'+
+ '<h3>三条具体行动建议</h3><ul>'+top3.map(function(d){return "<li>"+dimOf(d.id).advice+"</li>";}).join("")+'</ul>'+
+ '<p class="roast">趣味结语：指数高不可怕，可怕的是测完还嘴硬。'+(partner?"观察归观察，沟通才是正经事。":"改掉一条，雷达图就少一个尖角。")+'</p></div>';
+ const pages=[head,page2,page3];
+ app.innerHTML='<div class="kicker">YOUR REPORT</div><h1 style="font-size:30px">专属测评<span class="r">报告</span></h1>'+
+ '<div class="tabs">'+["测评结果","深度分析","关系建议"].map(function(t,i){return '<button data-t="'+i+'" class="'+(state.tab===i?"on":"")+'">'+t+'</button>';}).join("")+'</div>'+
+ pages[state.tab]+
+ '<div class="nav"><button class="btn gold" id="export">生成分享图片</button><button class="btn" id="share">分享结果</button></div>'+
+ '<div class="nav"><button class="btn" id="again">重新测试</button><button class="btn" id="home">回首页</button></div>'+
+ '<p class="disclaimer">本产品属于娱乐性行为倾向测试，不是心理诊断，不具备科学人格诊断效力。'+(partner?"伴侣报告为观察者主观评价。":"")+'</p>';
+ Array.prototype.forEach.call(app.querySelectorAll(".tabs button"),function(b){b.onclick=function(){state.tab=parseInt(b.dataset.t,10);save();render();};});
+ document.getElementById("again").onclick=function(){start(state.mode);};
+ document.getElementById("home").onclick=function(){state.page="home";save();render();};
+ document.getElementById("export").onclick=function(){exportImage(r);};
+ document.getElementById("share").onclick=function(){
+   const txt="我的渣男指数 "+(r.total===null?"资料不足":r.total+"分 · "+r.level)+"，主导人格："+domNames+"。21道题测测你的恋爱危险人格（娱乐测试）";
+   if(navigator.share){navigator.share({title:"渣男指数测试",text:txt}).catch(function(){});}
+   else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast("分享文案已复制");});}
+   else toast(txt);
+ };
+}
+function exportImage(r){
+ const c=document.createElement("canvas");c.width=750;c.height=1150;
+ const x=c.getContext("2d");
+ x.fillStyle="#0d0809";x.fillRect(0,0,750,1150);
+ const g=x.createRadialGradient(375,180,50,375,180,520);g.addColorStop(0,"rgba(142,22,32,.55)");g.addColorStop(1,"rgba(0,0,0,0)");
+ x.fillStyle=g;x.fillRect(0,0,750,700);
+ x.textAlign="center";x.fillStyle="#c9a45c";x.font="24px sans-serif";x.fillText("L O V E   R I S K   R E P O R T",375,80);
+ x.fillStyle="#f3e9e2";x.font="bold 64px sans-serif";x.fillText("渣男指数测试",375,160);
+ x.fillStyle="#e8cf8f";x.font="bold 150px sans-serif";x.fillText(r.total===null?"—":String(r.total),375,340);
+ x.fillStyle="#b8a49b";x.font="28px sans-serif";x.fillText("/ 100",375,385);
+ x.fillStyle="#fff";x.font="bold 44px sans-serif";x.fillText(r.level||"资料不足",375,455);
+ const dom=r.dominant.map(function(d){return dimOf(d.id).persona;}).join(" × ");
+ x.fillStyle="#e8cf8f";x.font="30px sans-serif";x.fillText("主导人格："+dom,375,515);
+ if(r.hidden){x.fillStyle="#b8a49b";x.font="26px sans-serif";x.fillText("隐藏人格："+dimOf(r.hidden.id).persona,375,560);}
+ const cx=375,cy=790,R=150;
+ function pt(i,rr){const a=-Math.PI/2+i*2*Math.PI/7;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];}
+ x.strokeStyle="#3a272c";x.lineWidth=1;
+ [0.25,0.5,0.75,1].forEach(function(f){x.beginPath();DIMENSIONS.forEach(function(_,i){const p=pt(i,R*f);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.closePath();x.stroke();});
+ x.beginPath();r.dims.forEach(function(d,i){const p=pt(i,R*(d.score===null?0:d.score/100));i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.closePath();
+ x.fillStyle="rgba(193,39,45,.5)";x.fill();x.strokeStyle="#c9a45c";x.lineWidth=3;x.stroke();
+ x.font="24px sans-serif";
+ DIMENSIONS.forEach(function(d,i){const p=pt(i,R+42);x.fillStyle="#e8cf8f";x.fillText(d.name.replace("指数","")+" "+(r.dims[i].score===null?"?":r.dims[i].score),p[0],p[1]);});
+ x.fillStyle="#8a766c";x.font="22px sans-serif";
+ x.fillText("娱乐性行为倾向测试，不是心理诊断",375,1085);
+ x.fillText("21道题，测测你的恋爱危险人格",375,1120);
+ const a=document.createElement("a");a.download="渣男指数报告.png";a.href=c.toDataURL("image/png");a.click();
+ toast("分享图片已生成");
+}
+function render(){
+ if(state.page==="quiz"&&state.mode)renderQuiz();
+ else if(state.page==="review"&&state.mode)renderReview();
+ else if(state.page==="report"&&state.mode)renderReport();
+ else renderHome();
+ window.scrollTo(0,0);
+}
+render();
+}
+</script>
+</body>
+</html>
